@@ -8,9 +8,11 @@ public class DEREPSHENANIGANS : MonoBehaviour
     public LayerMask hitLayer;
     public float ChaseSpeed;
     public GameObject Player;
+    private bool inAttack;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        inAttack = false;
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
     }
@@ -26,14 +28,20 @@ public class DEREPSHENANIGANS : MonoBehaviour
         {
             transform.position += transform.forward * ChaseSpeed * Time.deltaTime;
             transform.LookAt(Player.transform.position);
-            if (Physics.SphereCast(origin, attackRadius, direction, out hitInfo, maxDistance, hitLayer))
+            if (Physics.SphereCast(origin, attackRadius, direction, out hitInfo, maxDistance, hitLayer) && inAttack == false)
             {
                 //Pouncing code
                 Debug.DrawRay(origin, direction * maxDistance, Color.red);
-
+                inAttack = true;
                 rb.constraints = RigidbodyConstraints.None;
                 transform.LookAt(Player.transform);
                 rb.AddForce(Vector3.forward, ForceMode.Impulse);
+                rb.AddForce(Vector3.forward, ForceMode.Impulse);
+                rb.AddForce(Vector3.forward, ForceMode.Impulse);
+                rb.AddForce(Vector3.forward, ForceMode.Impulse);
+                rb.AddForce(Vector3.forward, ForceMode.Impulse);
+                rb.AddForce(Vector3.forward, ForceMode.Impulse);
+                rb.AddForce(Vector3.up, ForceMode.Impulse);
             }
 
 
